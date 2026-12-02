@@ -114,41 +114,46 @@
   }
 
   /* ================================================
-     PASSWORD VISIBILITY
-  ================================================ */
+   PASSWORD VISIBILITY
+================================================ */
 
-  function initializePasswordToggles() {
-    const toggles = document.querySelectorAll("[data-password-target]");
+function initializePasswordToggles() {
+  const toggles = document.querySelectorAll("[data-password-target]");
 
-    toggles.forEach((button) => {
-      button.addEventListener("click", () => {
-        const targetId = button.getAttribute("data-password-target");
+  toggles.forEach((button) => {
+    button.addEventListener("click", () => {
+      const targetId = button.dataset.passwordTarget;
+      const input = document.getElementById(targetId);
 
-        const input = document.getElementById(targetId);
+      if (!input) {
+        console.error(`Password input not found: ${targetId}`);
+        return;
+      }
 
-        if (!input) {
-          return;
-        }
+      const isVisible = input.type === "text";
 
-        const isPassword = input.type === "password";
+      input.type = isVisible ? "password" : "text";
 
-        input.type = isPassword ? "text" : "password";
+      button.setAttribute(
+        "aria-label",
+        isVisible ? "Show password" : "Hide password"
+      );
 
-        button.setAttribute(
-          "aria-label",
-          isPassword ? "Hide password" : "Show password",
-        );
+      button.setAttribute(
+        "aria-pressed",
+        String(!isVisible)
+      );
 
-        const icon = button.querySelector("i");
+      const icon = button.querySelector("i");
 
-        if (icon) {
-          icon.classList.toggle("fa-eye", !isPassword);
-          icon.classList.toggle("fa-eye-slash", isPassword);
-        }
-      });
+      if (icon) {
+        icon.className = isVisible
+          ? "fa-solid fa-eye"
+          : "fa-solid fa-eye-slash";
+      }
     });
-  }
-
+  });
+}
   /* ================================================
      VALIDATION
   ================================================ */

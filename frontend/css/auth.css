@@ -480,3 +480,184 @@
     outline: 2px solid #36ddc0;
     outline-offset: 3px;
 }
+/* =========================================
+   AUTHENTICATION - RESPONSIVE DESIGN
+========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .auth-layout {
+        grid-template-columns: 0.85fr 1fr;
+    }
+
+    .auth-visual {
+        padding: 35px 6%;
+    }
+
+    .auth-visual-content h1 {
+        font-size: clamp(38px, 5vw, 55px);
+    }
+
+    .auth-form-section {
+        padding: 40px 7%;
+    }
+}
+
+/* SMALL TABLETS */
+@media (max-width: 768px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+        padding: 40px 24px;
+    }
+
+    .auth-form-container {
+        max-width: 460px;
+    }
+
+    .mobile-auth-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 42px;
+        color: #ffffff;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .mobile-auth-brand .brand-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-heading {
+        margin-bottom: 30px;
+    }
+
+    .auth-heading h2 {
+        font-size: 29px;
+    }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 480px) {
+    .auth-form-section {
+        min-height: 100svh;
+        padding: 30px 20px;
+    }
+
+    .auth-form-container {
+        max-width: 100%;
+    }
+
+    .mobile-auth-brand {
+        margin-bottom: 36px;
+        font-size: 20px;
+    }
+
+    .auth-heading {
+        margin-bottom: 27px;
+    }
+
+    .auth-heading h2 {
+        font-size: 26px;
+    }
+
+    .auth-heading p {
+        font-size: 12px;
+    }
+
+    .form-label {
+        font-size: 9px;
+    }
+
+    .auth-form {
+        gap: 20px;
+    }
+
+    .form-group {
+        gap: 9px;
+    }
+
+    .input-wrapper input {
+        height: 51px;
+        padding-left: 44px;
+        padding-right: 45px;
+        font-size: 13px;
+    }
+
+    .input-wrapper > i {
+        left: 14px;
+    }
+
+    .password-toggle {
+        right: 11px;
+        width: 32px;
+        height: 32px;
+        z-index: 2;
+    }
+
+    .auth-submit-btn {
+        height: 51px;
+    }
+
+    .auth-divider {
+        margin: 25px 0 19px;
+    }
+
+    .auth-switch {
+        margin: 27px 0 20px;
+        font-size: 11px;
+    }
+
+    .security-note {
+        font-size: 10px;
+        text-align: center;
+    }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 360px) {
+    .auth-form-section {
+        padding: 25px 16px;
+    }
+
+    .auth-heading h2 {
+        font-size: 24px;
+    }
+
+    .mobile-auth-brand {
+        font-size: 18px;
+    }
+
+    .form-options {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .remember-option {
+        font-size: 11px;
+    }
+
+    .label-row a {
+        font-size: 10px;
+    }
+}
+
+/* TOUCH DEVICES */
+@media (hover: none) {
+    .auth-submit-btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}

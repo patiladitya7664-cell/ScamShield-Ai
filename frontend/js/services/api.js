@@ -30,14 +30,18 @@
        CONFIGURATION
     ================================================ */
 
-    const API_BASE_URL = (
-        window.SCAMSHIELD_API_URL ||
-        "http://127.0.0.1:5000/api"
-    ).replace(/\/+$/, "");
+    /* ================================================
+   CONFIGURATION
+================================================ */
 
-    const DEFAULT_TIMEOUT = 30000;
+const API_BASE_URL = (
+    window.SCAMSHIELD_API_URL ||
+    "https://scamshield-ai-fc8g.onrender.com/api"
+).replace(/\/+$/, "");
 
-    const MAX_TIMEOUT = 120000;
+const DEFAULT_TIMEOUT = 30000;
+
+const MAX_TIMEOUT = 120000;
 
     const TOKEN_KEYS = [
         "scamshield_token",

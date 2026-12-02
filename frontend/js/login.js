@@ -10,7 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // CONFIGURATION
   // ================================================
 
-  const API_BASE_URL = window.SCAMSHIELD_API_URL || "http://localhost:5000/api";
+  const API_BASE_URL =
+    window.SCAMSHIELD_API_URL ||
+    "https://scamshield-ai-fc8g.onrender.com/api";
 
   const LOGIN_ENDPOINT = `${API_BASE_URL}/auth/login`;
 
@@ -154,7 +156,37 @@ document.addEventListener("DOMContentLoaded", () => {
       setLoading(false);
     }
   }
+     // ================================================
+  // PASSWORD VISIBILITY TOGGLE
+  // ================================================
 
+  const togglePassword = document.getElementById("togglePassword");
+
+  if (togglePassword) {
+    togglePassword.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+
+      togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+      );
+
+      togglePassword.setAttribute(
+        "aria-pressed",
+        String(isPassword)
+      );
+
+      const icon = togglePassword.querySelector("i");
+
+      if (icon) {
+        icon.className = isPassword
+          ? "fa-solid fa-eye-slash"
+          : "fa-solid fa-eye";
+      }
+    });
+  }
   // ================================================
   // FORM SUBMISSION
   // ================================================
